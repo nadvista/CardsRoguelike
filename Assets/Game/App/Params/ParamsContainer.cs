@@ -10,7 +10,7 @@ namespace Game.App.Params
         public event Action<IParam> OnParamChanged;
         public event Action<IResetable> OnRestart;
 
-        private Dictionary<TParam, IParam> _params = new();
+        private readonly Dictionary<TParam, IParam> _params = new();
 
         public ParamsContainer(KeyValuePair<TParam, IParam>[] datas)
         {

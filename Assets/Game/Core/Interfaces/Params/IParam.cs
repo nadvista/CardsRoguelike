@@ -8,18 +8,19 @@ namespace Game.Interfaces.Params
     public interface IParam : IResetable
     {
         public event Action<IParam> OnChange;
-        public event Action<IParam, IModifier> OnModifierApplied;
-        public event Action<IParam, IModifier> OnModifierRemoved;
+        public event Action<IParam, ParamModifierData> OnModifierApplied;
+        public event Action<IParam, ParamModifierData> OnModifierRemoved;
 
+        public float BaseValue { get; }
         public float Value { get; }
         public float MinValue { get; }
         public float MaxValue { get; }
 
-        public IEnumerable<IModifier> Modifiers { get; }
+        public IEnumerable<ParamModifierData> Modifiers { get; }
 
-        public bool HasModifier(IModifier modifier);
-        public void AddModifier(IModifier modifier);
-        public void RemoveModifier(IModifier modifier);
+        public bool HasModifier(ParamModifierData modifier);
+        public void AddModifier(ParamModifierData modifier);
+        public void RemoveModifier(ParamModifierData modifier);
 
         public void RecalculateModifiers();
     }

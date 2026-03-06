@@ -2,6 +2,6 @@
 {
     public interface IModifier
     {
-        public float Modify(float lastValue);
+        public float Modify(float lastValue, float modifierValue);
     }
 }

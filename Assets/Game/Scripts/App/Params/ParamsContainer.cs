@@ -1,23 +1,23 @@
 using Game.Core.Interfaces.Restart;
 using Game.Interfaces.Params;
-using System;
 using System.Collections.Generic;
+using System;
 
 namespace Game.App.Params
 {
-    public class ParamsContainer<TParam> : IParamsContainer<TParam> where TParam : IParamKey
+    public class ParamsContainer<TParamKey> : IParamsContainer<TParamKey> where TParamKey : IParamKey
     {
         public event Action<IParam> OnParamChanged;
         public event Action<IResetable> OnRestart;
 
-        private readonly Dictionary<TParam, IParam> _params = new();
+        private readonly Dictionary<TParamKey, IParam> _params = new();
 
-        public ParamsContainer(KeyValuePair<TParam, IParam>[] datas)
+        public ParamsContainer(KeyValuePair<TParamKey, IParam>[] datas)
         {
             InitializeParams(datas);
         }
 
-        private void InitializeParams(KeyValuePair<TParam, IParam>[] datas)
+        private void InitializeParams(KeyValuePair<TParamKey, IParam>[] datas)
         {
             foreach (var data in datas)
             {
@@ -26,7 +26,7 @@ namespace Game.App.Params
             }
         }
 
-        public bool TryGetParam(TParam key, out IParam param)
+        public bool TryGetParam(TParamKey key, out IParam param)
         {
             if(HasParam(key) == false)
             {
@@ -41,7 +41,7 @@ namespace Game.App.Params
         {
             return _params.Values;
         }
-        public bool HasParam(TParam key)
+        public bool HasParam(TParamKey key)
         {
             return _params.ContainsKey(key);
         }
